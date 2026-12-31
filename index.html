@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Call Order · B2B prospecting by Jon Church</title>
+    <meta
+      name="description"
+      content="Sort callbacks, qualify new accounts and see why each name earned its place."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23142449'/%3E%3Ctext x='6' y='22' fill='white' font-size='18'%3EJC%3C/text%3E%3C/svg%3E"
+    />
+    <link href="app.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <nav class="wrap" aria-label="Tools">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="var(--accent)" />
+            <path d="M9 10h18M9 18h13M9 26h7" stroke="white" stroke-width="3.2" stroke-linecap="round" />
+            <circle cx="26" cy="26" r="3.2" fill="white" /></svg
+          >Call Order<a href="https://jonchurch.net/#projects" class="by">Jon Church</a>
+        </div>
+        <div class="actions">
+          <button id="reset" class="quiet">Reset</button
+          ><button id="load" class="primary">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="M12 16V3m-6 6 6-6 6 6M4 15v5h16v-5" /></svg
+            >Import CSV
+          </button>
+        </div>
+      </nav>
+    </header>
+    <div class="wrap">
+      <div class="row intro">
+        <div>
+          <span class="over">B2B prospecting</span>
+          <h1 class="balanced">Who gets the next call?</h1>
+          <p>Sort callbacks, qualify new accounts and see why each name earned its place.</p>
+        </div>
+        <span id="mode" class="tag">Sample data</span>
+      </div>
+      <main>
+        <section class="card topbar">
+          <div class="tools">
+            <label
+              >Working date<input type="date" id="day" min="1000-01-01" max="9999-12-31" required
+            /></label>
+            <label>Assigned rep<select id="owner"></select></label>
+            <label>Find an account<input type="search" id="find" placeholder="Search…" /></label>
+            <button class="primary" id="export">Export ready CSV</button>
+          </div>
+          <div class="dist" aria-hidden="true" id="dist"></div>
+          <div id="groups" role="group" aria-label="Account queue"></div>
+        </section>
+        <div class="grid">
+          <section class="card queue">
+            <div class="row">
+              <h2 id="groupTitle">Call list</h2>
+              <small id="count" role="status"></small>
+            </div>
+            <div id="list"></div>
+            <div class="row" id="pager" hidden>
+              <button id="prev">Previous</button><small id="page"></small><button id="next">Next</button>
+            </div>
+          </section>
+          <aside class="stack">
+            <section class="card stack" id="inspector" tabindex="-1" aria-label="Account details"></section>
+            <section class="card stack">
+              <div class="row">
+                <h2>Score weights</h2>
+                <button class="quiet" id="standard">Defaults</button>
+              </div>
+              <div class="tuning" id="tuning"></div>
+              <p class="sub">
+                Weights break ties after callback timing. They can’t override a hold or replace missing
+                research.
+              </p>
+            </section>
+          </aside>
+        </div>
+        <details class="card">
+          <summary>How do accounts move between lists?</summary>
+          <p>
+            <strong>Held.</strong> Opt-outs, customers, active deals, repeated domains and unassigned rows
+            stay out of the call list. A block applies across reps for the same normalized domain.
+          </p>
+          <p>
+            <strong>Callbacks.</strong> Agreed dates come before prospect scores. Future dates stay in
+            Waiting. Use your local working date and confirm any specific time in your CRM.
+          </p>
+          <p>
+            <strong>New accounts.</strong> Identify both a specific task and its decision maker to move from
+            Research to Ready. A recent change can raise the score. These are rules you can inspect, not
+            conversion probabilities.
+          </p>
+          <p>
+            <strong>Export.</strong> The CSV contains all Ready rows matching the rep and search filters,
+            across pages. Check current preferences and account history before outreach. This tool never calls
+            anyone or changes your CRM.
+          </p>
+        </details>
+      </main>
+      <footer>
+        <span>Runs in your browser. Nothing is uploaded.</span>
+        <div class="toolbar">
+          <a href="https://jonchurch.net/#projects">Jon Church</a
+          ><a href="https://github.com/jongchurch/account-call-order" target="_blank" rel="noopener"
+            >Source on GitHub ↗</a
+          >
+        </div>
+      </footer>
+    </div>
+    <dialog id="importer" aria-labelledby="title">
+      <div class="stack">
+        <div class="row">
+          <h2 id="title">Import a CSV</h2>
+          <button class="quiet" id="cancel">Close</button>
+        </div>
+        <p>
+          One row per account. Use the sample headers. A duplicate domain or conflicting status puts the
+          account on hold. Your data stays in this tab. Reload to clear it.
+        </p>
+        <div class="toolbar">
+          <button id="template">Download template</button
+          ><button id="pasteExample" class="quiet">Use sample rows</button>
+        </div>
+        <label>Choose a file<input id="file" type="file" accept=".csv,text/csv" /></label>
+        <label
+          >Or paste CSV<textarea id="source" spellcheck="false" placeholder="Include a header row"></textarea>
+        </label>
+        <p id="error" role="alert"></p>
+        <button id="apply" class="primary">Use this data</button>
+      </div>
+    </dialog>
+    <noscript>Enable JavaScript to run this tool.</noscript>
+    <script src="engine.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
